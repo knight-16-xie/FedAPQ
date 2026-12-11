@@ -11,20 +11,6 @@ Cross-device federated learning (FL) trains a shared global model on decentraliz
 
 We propose **FedAPQ** (*federated learning with availability-calibrated participation queueing*), an online two-layer framework that decouples upstream commitment calibration from downstream queue-based client scheduling—without requiring prior knowledge of availability distributions or extra selection-specific client queries.
 
-### FedAPQ Framework
-
-<p align="center">
-  <img src="assets/fig1_architecture_final_new.png" alt="FedAPQ Architecture" width="100%"/>
-</p>
-assets/fig1_architecture_final_new.png
-
-Key components:
-
-- **Online Availability Calibration ($t \le W$)**: Estimates per-client marginal availability $\hat\rho_i(W)$ from observed active sets with $\mathrm{Beta}(1,1)$ smoothing, truncates nominal targets at $\beta\hat\rho_i(W)$ **without redistribution**, and applies aggregate budget scaling $\sum_i \hat\pi_i \le K(1-\delta)$ before freezing commitments at round $W$.
-- **Queue-Based Scheduling ($t \ge 1$)**: Tracks virtual participation-deficit queues $Q_i(t)$ coupled with a bounded median-imputed historical-loss rank proxy $\hat u_i(t) \in [0,1)$ using $O(N)$ server state.
-- **Capacity & Stability Diagnostics**: Includes exact polymatroid capacity screening, closed-loop equal-commitment uniform-scaling controls, and $10^4$-round long-horizon overload simulations.
-
----
 
 ## Installation
 
