@@ -36,7 +36,7 @@ We propose **FedAPQ** (*federated learning with availability-calibrated particip
 
 ### Datasets & Availability Traces
 
-*   **CIFAR-10 / CIFAR-100**: Automatically downloaded to `./data/` on first run via `torchvision` ([source code](https://docs-preview.pytorch.org/pytorch/vision/7950/_modules/torchvision/datasets/cifar.html)). Official dataset page: [CIFAR-10 and CIFAR-100 Datasets](https://www.cs.toronto.edu/~kriz/cifar.html)[reference:1].
+*   **CIFAR-10 / CIFAR-100**: Automatically downloaded to `./data/` on first run via `torchvision` ([source code](https://docs.pytorch.org/vision/stable/datasets.html)). Official dataset page: [CIFAR-10 and CIFAR-100 Datasets](https://www.cs.toronto.edu/~kriz/cifar.html).
 *   **FLASH Smartphone Traces**: Place the preprocessed FLASH trace file at `./FLASH-main/data/state_traces.json` (or specify `--real_trace_path <path>`). The default state trace is available in the [PKU-Chengxu/FLASH repository](https://github.com/PKU-Chengxu/FLASH), and the direct file is [`data/state_traces.json`](https://github.com/PKU-Chengxu/FLASH/blob/main/data/state_traces.json).
 
 ---
