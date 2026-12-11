@@ -121,8 +121,7 @@ FedAPQ/
 ├── reproduce/                           # Paper figure & control-experiment reproduction
 │   ├── generate_stage2_figures.py       # Generates publication figures from summary CSVs
 │   ├── run_equal_commitment_control.py  # Closed-loop equal-commitment uniform-scaling control
-│   ├── replay_queue_sim.py              # Replays 10^4-round queue stability simulations
-│   └── data/                            # Audited summary CSVs & simulation archive
+│   └── replay_queue_sim.py              # Replays 10^4-round queue stability simulations
 └── paper/                               # IEEE TMC LaTeX & TikZ vector figure sources
 ```
 
