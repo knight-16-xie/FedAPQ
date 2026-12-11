@@ -16,6 +16,7 @@ We propose **FedAPQ** (*federated learning with availability-calibrated particip
 <p align="center">
   <img src="assets/fig1_architecture_final_new.png" alt="FedAPQ Architecture" width="100%"/>
 </p>
+assets/fig1_architecture_final_new.png
 
 Key components:
 
