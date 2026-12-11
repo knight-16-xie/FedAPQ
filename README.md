@@ -1,4 +1,4 @@
-# Availability-Calibrated Participation Commitments in Federated Learning (FedAPQ)
+# Availability-Calibrated Participation Commitments in Federated Learning
 
 [![Python Version](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/release/python-31014/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2+-ee4c2c.svg)](https://pytorch.org/)
