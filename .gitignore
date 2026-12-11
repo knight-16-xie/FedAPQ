@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# IDEs & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Datasets, raw training logs, and checkpoints
+data/
+FLASH-main/data/*.json
+log/
+output/
+baseline_reproduce*/
+wandb/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/figures/*.aux
+paper/figures/*.log
+paper/figures/*.png
+reproduce/figures/
