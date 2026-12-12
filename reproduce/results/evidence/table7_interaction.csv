@@ -1,0 +1,2 @@
+contrast,n_seeds,mean_difference_in_differences,ci95_halfwidth,paired_t_statistic,two_sided_p
+MIFA gain minus FedAvg gain,10,-0.019159036624203818,0.008372610400025227,-5.176492140694388,0.0005820780210725532

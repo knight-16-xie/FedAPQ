@@ -1,0 +1,26 @@
+arm,seed,accuracy_last10,source_file
+Random-K,42,0.360091560509554,log/csv/fedavg_random-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed42.csv
+Random-K,1,0.290027866242038,log/csv/fedavg_random-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed1.csv
+Random-K,2,0.347352707006369,log/csv/fedavg_random-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed2.csv
+Random-K,3,0.338017515923567,log/csv/fedavg_random-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed3.csv
+Random-K,4,0.339560111464968,log/csv/fedavg_random-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed4.csv
+Deficit-K,42,0.320730493630573,log/csv/fedavg_deficit-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed42.csv
+Deficit-K,1,0.34515326433121,log/csv/fedavg_deficit-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed1.csv
+Deficit-K,2,0.354160031847134,log/csv/fedavg_deficit-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed2.csv
+Deficit-K,3,0.363345939490446,log/csv/fedavg_deficit-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed3.csv
+Deficit-K,4,0.380304538216561,log/csv/fedavg_deficit-k_rp_orc_Cifar10_SimpleCNN_K5_markov_seed4.csv
+Deficit-Queue,42,0.350597133757962,log/csv/fedavg_deficit-queue_rp_orc_Cifar10_SimpleCNN_K5_markov_seed42.csv
+Deficit-Queue,1,0.375945461783439,log/csv/fedavg_deficit-queue_rp_orc_Cifar10_SimpleCNN_K5_markov_seed1.csv
+Deficit-Queue,2,0.379518312101911,log/csv/fedavg_deficit-queue_rp_orc_Cifar10_SimpleCNN_K5_markov_seed2.csv
+Deficit-Queue,3,0.356299761146497,log/csv/fedavg_deficit-queue_rp_orc_Cifar10_SimpleCNN_K5_markov_seed3.csv
+Deficit-Queue,4,0.377826433121019,log/csv/fedavg_deficit-queue_rp_orc_Cifar10_SimpleCNN_K5_markov_seed4.csv
+Oracle Markov,42,0.33781847133758,log/csv/fedavg_markov-k_rp_orc_mbest_Cifar10_SimpleCNN_K5_markov_seed42.csv
+Oracle Markov,1,0.312310907643312,log/csv/fedavg_markov-k_rp_orc_mbest_Cifar10_SimpleCNN_K5_markov_seed1.csv
+Oracle Markov,2,0.369615843949045,log/csv/fedavg_markov-k_rp_orc_mbest_Cifar10_SimpleCNN_K5_markov_seed2.csv
+Oracle Markov,3,0.392904060509554,log/csv/fedavg_markov-k_rp_orc_mbest_Cifar10_SimpleCNN_K5_markov_seed3.csv
+Oracle Markov,4,0.407912022292994,log/csv/fedavg_markov-k_rp_orc_mbest_Cifar10_SimpleCNN_K5_markov_seed4.csv
+Deficit + oracle,42,0.304787022292994,log/csv/fedavg_mpas_rp_orc_dmbest_Cifar10_SimpleCNN_K5_markov_seed42.csv
+Deficit + oracle,1,0.360967356687898,log/csv/fedavg_mpas_rp_orc_dmbest_Cifar10_SimpleCNN_K5_markov_seed1.csv
+Deficit + oracle,2,0.363385748407643,log/csv/fedavg_mpas_rp_orc_dmbest_Cifar10_SimpleCNN_K5_markov_seed2.csv
+Deficit + oracle,3,0.366829219745223,log/csv/fedavg_mpas_rp_orc_dmbest_Cifar10_SimpleCNN_K5_markov_seed3.csv
+Deficit + oracle,4,0.368361863057325,log/csv/fedavg_mpas_rp_orc_dmbest_Cifar10_SimpleCNN_K5_markov_seed4.csv

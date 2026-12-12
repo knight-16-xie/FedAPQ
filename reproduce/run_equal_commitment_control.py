@@ -2,7 +2,7 @@
 """Closed-loop equal-commitment scheduling control on recorded FLASH active-set traces.
 
 Compares three target rules under the exact same V=0 Deficit-Queue scheduler
-(matching selection/selector.py's deterministic tie-breaking):
+(matching fedapq/selection/selector.py's deterministic tie-breaking):
   1. Nominal targets (pi^data)
   2. Equal-commitment uniform scaling (R * pi^data at round W=40, matching FedAPQ's per-seed retention R)
   3. Availability-calibrated targets (FedAPQ truncation + budget scaling at round W=40)
@@ -16,10 +16,10 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-REPRO_DIR = Path(__file__).resolve().parent
-ROOT = REPRO_DIR.parent
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 LOG_CSV = ROOT / "log" / "csv"
-OUT_DATA = REPRO_DIR / "data"
+OUT_DATA = HERE / "results"
 RT = "Cifar10_SimpleCNN_K6_real-trace"
 MAIN_SEEDS = [42, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 HO_SEEDS = list(range(10, 20))

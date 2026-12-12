@@ -8,13 +8,13 @@ import torch
 import random
 import numpy as np
 from colorama import Fore, Style
-from server import FLserver
-from client import FLclient
-from selection import build_selector
-from selection.update_utility import model_update_l2_norm
-from utils.csv_naming import budget_csv_name
-from utils.util import *
-from utils.data_model import DataModel
+from fedapq.server import FLserver
+from fedapq.client import FLclient
+from fedapq.selection import build_selector
+from fedapq.selection.update_utility import model_update_l2_norm
+from fedapq.utils.csv_naming import budget_csv_name
+from fedapq.utils.util import *
+from fedapq.utils.data_model import DataModel
 
 try:
     import nni
@@ -41,7 +41,7 @@ except ModuleNotFoundError:
     wandb = _NoOpWandb()
 
 
-parser = argparse.ArgumentParser("FL Dynamic-Client-Participation")
+parser = argparse.ArgumentParser(description="FedAPQ: federated learning with dynamic client availability")
 parser.add_argument("--dataset", default="Office-Caltech", type=str, help="Mnist, Cifar10, Digits, Office-Caltech")
 parser.add_argument("--custom_data_path", default="./data/office_caltech_10/Amazon/", type=str, help="custom data directory")
 parser.add_argument("--batch_size", default=128, type=int)

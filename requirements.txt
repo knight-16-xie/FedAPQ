@@ -1,18 +1,14 @@
-nni==2.10
-filelock==3.10
-typeguard<3
-websockets
-colorama
-seaborn
-kornia
-natsort
-tqdm
-wandb
-scipy
-pynndescent
-matplotlib
-lmfit
-kaleido
-pandas
+# Training and evaluation
+torch>=2.2
+torchvision>=0.17
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
 scikit-learn
-simulus  # required only for simulation mode (--sim)
+Pillow
+colorama
+tqdm
+
+# Figures
+matplotlib>=3.7
+seaborn>=0.12

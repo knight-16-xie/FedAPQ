@@ -1,0 +1,7 @@
+setting,target,mean_min_singleton_slack,mean_min_subset_slack,worst_seed_min_subset_slack,negative_checks,total_checks,failing_seeds,n_seeds,rounds,prefix_families,source_summary
+c10,nominal,0.044555,-0.01824500000000113,-0.13055000000000005,24,4000,4,10,41-200,pi-asc rho-desc gap-desc ratio-desc,output/revision/certificate_table.md
+c10,adjusted,0.07450500000000002,0.07450500000000002,-0.033999999999999975,2,4000,1,10,41-200,pi-asc rho-desc gap-desc ratio-desc,output/revision/certificate_table.md
+c100,nominal,0.16806000000000001,-7.000000000214612e-05,-0.0006000000000021544,16,4000,4,10,41-200,pi-asc rho-desc gap-desc ratio-desc,output/revision/certificate_table.md
+c100,adjusted,0.17281,0.17281,0.09965,0,4000,0,10,41-200,pi-asc rho-desc gap-desc ratio-desc,output/revision/certificate_table.md
+rt,nominal,-0.21516000000000002,-2.7126100000000006,-3.3222500000000017,3675,4000,10,10,41-200,pi-asc rho-desc gap-desc ratio-desc,output/revision/certificate_table.md
+rt,adjusted,-0.127905,-1.3984850000000009,-1.7241500000000012,2194,4000,10,10,41-200,pi-asc rho-desc gap-desc ratio-desc,output/revision/certificate_table.md

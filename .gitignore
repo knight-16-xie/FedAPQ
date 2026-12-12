@@ -1,32 +1,52 @@
-# Python
+# Python and local environments
 __pycache__/
 *.py[cod]
-*$py.class
 *.egg-info/
 .pytest_cache/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+build/
+dist/
 
-# IDEs & OS
+# Tools and OS
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
 
-# Datasets, raw training logs, and checkpoints
-data/
-FLASH-main/data/*.json
-log/
-output/
-baseline_reproduce*/
+# Training inputs and local outputs
+/data/
+/FLASH-main/
+/log/
+/output/
+/figures/
+/distributions/
+/baseline_reproduce*/
 wandb/
+*.pt
+*.pth
+*.ckpt
 
-# LaTeX build artifacts
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.log
-paper/*.out
-paper/*.pdf
-paper/figures/*.aux
-paper/figures/*.log
-paper/figures/*.png
-reproduce/figures/
+# Local documents and working copies
+*.[pP][dD][fF]
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
+*.odt
+~$*
+*_en_zh*
+*_zh_en*
+/revised_*/
+REVISION_SUMMARY*
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.toc
