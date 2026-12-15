@@ -197,7 +197,7 @@ def generate_ablations():
     ax_b2.tick_params(direction="in", length=3.0, width=0.7, labelsize=8.0)
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax_b2.get_legend_handles_labels()
-    leg = ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=6.5, frameon=True, facecolor="white", edgecolor="#CCCCCC", framealpha=0.92)
+    leg = ax.legend(h1 + h2, l1 + l2, loc="lower right", fontsize=6.4, frameon=True, facecolor="white", edgecolor="#CCCCCC", framealpha=0.93)
     leg.get_frame().set_linewidth(0.6)
 
     # Panel (d): Elapsed 24-hour readiness profile (W0 vs round-start) across 20 cohorts
