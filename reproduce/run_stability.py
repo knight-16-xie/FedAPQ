@@ -28,7 +28,7 @@ if str(ROOT) not in sys.path:
 from reproduce.analysis import queue_sim as sim  # noqa: E402
 
 OUT_DATA = HERE / "results"
-OUT_FIGS = HERE.parent / "paper" / "figures"
+OUT_FIGS = HERE.parent / "figures"
 
 T = sim.T
 N = sim.N

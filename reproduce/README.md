@@ -25,7 +25,7 @@ python -m reproduce.generate_figures
 python -m reproduce.run_stability
 ```
 
-The first command plots Figures 2, 3 and S6 from existing data. The second reruns the 10,000-round stability experiment for seeds 0–4, writes the trajectories and summary, and redraws Figure 3. Each command updates its corresponding files in [results](results/) and [paper/figures](../paper/figures/).
+The first command plots Figures 2, 3 and S6 from existing data. The second reruns the 10,000-round stability experiment for seeds 0–4, writes the trajectories and summary, and redraws Figure 3. Each command updates its corresponding files in [results](results/) and `figures/`.
 
 ## FLASH smartphone traces
 

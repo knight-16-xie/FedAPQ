@@ -4,7 +4,7 @@
 [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)](requirements.txt)
 [![CIFAR and FLASH data](https://img.shields.io/badge/Data-CIFAR%20%2B%20FLASH-087F72)](#datasets)
 
-[**Paper**](paper/manuscript.md) · [Quick start](#quick-start) · [Datasets](#datasets) · [Training](#training) · [Results](reproduce/README.md#results-by-experiment) · [Repository guide](#repository-guide)
+[Quick start](#quick-start) · [Datasets](#datasets) · [Training](#training) · [Results](reproduce/README.md#results-by-experiment) · [Repository guide](#repository-guide)
 
 ## Overview
 
@@ -12,13 +12,7 @@ In cross-device federated learning, a client may be scheduled to participate mor
 
 **FedAPQ** estimates how often each client is available from routine check-ins. It caps each participation target at a fraction of that estimate, then scales the targets to fit the server's selection budget. A deficit queue tracks how far each client falls behind its target and helps the server prioritize available clients.
 
-### How FedAPQ works
-
-![FedAPQ estimates client availability during warm-up, freezes calibrated targets and schedules available clients using deficits and utility.](paper/figures/fig1_architecture.png)
-
-*Figure 1. The server learns availability during warm-up and freezes commitments after 40 rounds in the main experiments.*
-
-Several clients can still compete for the same limited set of rounds when their outages coincide. The [capacity analysis](paper/manuscript.md#5-theoretical-analysis) and [stability experiments](reproduce/results/stability_summary.csv) examine this limit.
+Several clients can still compete for the same limited set of rounds when their outages coincide. The paper's theoretical capacity analysis and the [stability experiments](reproduce/results/stability_summary.csv) examine this limit.
 
 ## Quick start
 
@@ -31,7 +25,7 @@ python -m pip install -r requirements.txt
 python -m reproduce.generate_figures
 ```
 
-The last command rebuilds **Figures 2, 3 and S6** in [`paper/figures/`](paper/figures/) from the [included results](reproduce/results/). It runs on CPU and needs no external datasets or training logs.
+The last command rebuilds **Figures 2, 3 and S6** in `figures/` from the [included results](reproduce/results/). It runs on CPU and needs no external datasets or training logs.
 
 | To reproduce | What you need |
 | --- | --- |
@@ -79,7 +73,7 @@ FedAPQ/
         └── state_traces.json   # FLASH
 ```
 
-The [trace loader](fedapq/dpmodels/real-trace.py) counts time when a phone is locked, connected to Wi-Fi and charging. In the 200-round training setup, 613 of 1,000 devices qualify. Each seed samples 100 without replacement. A device is available if it accumulates at least 200 seconds of readiness within a 1,200-second round. The [round-start evaluation](paper/manuscript.md#65-causal-round-start-visibility-capacity-screening-long-horizon-replay-and-ablations) separately tests continuous readiness.
+The [trace loader](fedapq/dpmodels/real-trace.py) counts time when a phone is locked, connected to Wi-Fi and charging. In the 200-round training setup, 613 of 1,000 devices qualify. Each seed samples 100 without replacement. A device is available if it accumulates at least 200 seconds of readiness within a 1,200-second round. The round-start evaluation separately tests continuous readiness.
 
 <details>
 <summary><strong>Verify the downloaded files</strong></summary>
@@ -169,7 +163,6 @@ Run `python main.py --help` to see all options.
 | [`fedapq/`](fedapq/) | [Client selection](fedapq/selection/selector.py), [availability models](fedapq/dpmodels/), [aggregation strategies](fedapq/strategies/) and neural networks |
 | [`configs/`](configs/) | Training hyperparameters and search spaces |
 | [`reproduce/`](reproduce/) | [Training protocols](reproduce/training/), simulations, statistical analyses and [numerical results](reproduce/results/) |
-| [`paper/`](paper/) | [English manuscript](paper/manuscript.md), [LaTeX sources](paper/latex/) and [figures](paper/figures/) |
 | [`tests/`](tests/) | Selection, calibration, aggregation and reproducibility tests |
 
 ### Run the tests

@@ -13,7 +13,7 @@ from scipy.stats import sem, t
 HERE = Path(__file__).resolve().parent
 DATA_DIR = HERE / "results"
 AUDIT_DIR = DATA_DIR / "audits"
-OUT_FIGS = HERE.parent / "paper" / "figures"
+OUT_FIGS = HERE.parent / "figures"
 
 
 def configure_sci_boxed_style():
