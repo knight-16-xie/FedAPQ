@@ -12,6 +12,13 @@ In cross-device federated learning, a client may be scheduled to participate mor
 
 **FedAPQ** estimates how often each client is available from routine check-ins. It caps each participation target at a fraction of that estimate, then scales the targets to fit the server's selection budget. A deficit queue tracks how far each client falls behind its target and helps the server prioritize available clients.
 
+<p align="center">
+  <a href="docs/assets/fig1-fedapq.png">
+    <img src="docs/assets/fig1-fedapq.png" width="100%" alt="FedAPQ uses client check-ins to estimate availability, caps and scales participation targets, then uses deficit queues and past losses to select clients for local training.">
+  </a><br>
+  <strong>Fig. 1.</strong> FedAPQ freezes participation targets at round <em>W</em> and schedules clients every round.
+</p>
+
 Several clients can still compete for the same limited set of rounds when their outages coincide. The paper's theoretical capacity analysis and the [stability experiments](reproduce/results/stability_summary.csv) examine this limit.
 
 ## Quick start
