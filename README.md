@@ -25,7 +25,7 @@ python -m pip install -r requirements.txt
 python -m reproduce.generate_figures
 ```
 
-The last command rebuilds **Figures 2, 3 and S6** in `figures/` from the [included results](reproduce/results/). It runs on CPU and needs no external datasets or training logs.
+The last command rebuilds **Figures 2, 3 and S1–S4** in `figures/` from the [included results](reproduce/results/). It runs on CPU and needs no external datasets or training logs.
 
 | To reproduce | What you need |
 | --- | --- |
@@ -46,7 +46,7 @@ CIFAR supplies the images and class labels. FLASH supplies a timeline of when ea
 | CIFAR-100 | [University of Toronto](https://www.cs.toronto.edu/~kriz/cifar.html) | [Python archive](https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz) | ResNet-10 with Markov availability |
 | FLASH | [PKU-Chengxu/FLASH](https://github.com/PKU-Chengxu/FLASH) | [`state_traces.json`](https://raw.githubusercontent.com/PKU-Chengxu/FLASH/55cbede0131877b583ed55333e980985a1925afd/data/state_traces.json) | Device availability for CIFAR-10 training and scheduling replays |
 
-The [results directory](reproduce/results/) includes per-seed measurements, summary tables and queue trajectories. Raw datasets and training logs stay local.
+The [results directory](reproduce/results/) includes [310 training records](reproduce/results/r20_per_seed.csv), [matched W0/W2 controls](reproduce/results/equal_commitment_w0_w2_per_seed.csv) and [FLASH queue trajectories](reproduce/results/r20_flash_queues.csv). Raw datasets and training logs stay local.
 
 ### CIFAR images
 

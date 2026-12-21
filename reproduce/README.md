@@ -4,19 +4,23 @@ Run commands from the repository root after installing [the dependencies](../req
 
 ## Results by experiment
 
-| Paper item | Inputs and results |
+| Experiment | Included data |
 | --- | --- |
-| Figure 2 and Table 6 · Round-start scheduling | [Paired differences](results/audits/W2_C_minus_U.csv), [summary](results/audits/W2_descriptive.csv), [replays](results/audits/sim.csv) |
-| Figure 3 and Table S5(a) · Queue stability | [Trajectories](results/stability_trajectories.npz), [summary](results/stability_summary.csv) |
-| Tables 3 and 4 · CIFAR and FLASH | [Per-seed training results](results/evidence/table3_4_per_seed.csv), [paired tests](results/audits/paired.csv) |
-| Table 5 · Equal-commitment control | [Arm summaries](results/equal_commitment_flash_summary.csv), [cross-scoring](results/audits/control.csv) |
-| Table 7 · Service capacity | [Maximum-flow checks](results/audits/capacity.csv), [stationary margins](results/audits/stationary.csv) |
-| Table 8 · Drift and aggregation | [Target drift](results/evidence/table6_drift_training_metrics.csv), [selection and aggregation](results/evidence/table7_selection_aggregation.csv) |
-| Figures S1–S5 | [Per-client, per-seed and trajectory data](results/evidence/) |
-| Figure S6 and Tables S1–S4 | [Sensitivity](results/phase2_sensitivity.csv), [partial observation](results/phase2_partial_obs.csv), [elapsed hours](results/audits/clock.csv), [service gaps](results/audits/training.csv) |
-| Table S5(b) · Selector runtime | [Timing measurements](results/audits/timing.csv) |
+| Figure 2 · Availability and FLASH backlog | [Client-level measurements](results/evidence/fig5_client_values.csv), [80 queue trajectories](results/r20_flash_queues.csv) |
+| Figure 3 and Table S11 · Queue stability | [Trajectories](results/stability_trajectories.npz), [summary](results/stability_summary.csv) |
+| Tables 3–4 and S3–S5 · FLASH and CIFAR | [Training records](results/r20_per_seed.csv), [31 arm summaries](results/r20_arm_summary.csv), [paired tests](results/r20_paired_tests.csv), [participation gaps](results/r20_starvation_audit.csv) |
+| Tables 5–6, S6–S7 and Figure S3 · W0 and W2 | [Matched cohorts](results/equal_commitment_w0_w2_per_seed.csv), [summaries](results/equal_commitment_w0_w2_summary.csv), [paired tests](results/equal_commitment_w0_w2_paired.csv), [cross-scoring](results/equal_commitment_w0_w2_cross.csv), [duration sweep](results/audits/sim.csv) |
+| Table 7 · Service capacity | [Maximum flow](results/audits/capacity.csv), [stationary margins](results/audits/stationary.csv) |
+| Table 8 and Table S10 · Aggregation and drift | [FedAvg and Weighted-MIFA](results/r20_arm_summary.csv), [contrasts](results/r20_paired_tests.csv), [target drift](results/evidence/table6_drift_training_metrics.csv) |
+| Figures S1 and S2 · CIFAR-10 | [Selection rates](results/evidence/fig2_seed_values.csv), [accuracy and fairness](results/evidence/fig3_seed_values.csv), [scoring variants](results/evidence/fig4_seed_values.csv) |
+| Figure S4 and Tables S1, S8 and S9 · Robustness | [Trace parameters](results/phase2_flash_robustness.csv), [sensitivity](results/phase2_sensitivity.csv), [partial observation](results/phase2_partial_obs.csv), [elapsed hours](results/audits/clock.csv) |
+| Table S12 · Selector runtime | [Timing measurements](results/audits/timing.csv) |
 
-The source CSV filenames in `results/evidence/` retain the original experiment identifiers. Use the table above to match them to the paper.
+### Reading the results
+
+The `r20_*` files combine the earlier runs with 70 additional training runs. Each configuration has ten seeds. Join records on `suite`, `arm_key` and `seed`. Columns ending in `_ci95` in the arm summaries give Student-t half-widths. Where a scheduler has no queue, `diag_maxQ_term` reports a replay against nominal targets. The [60 GPU runs](results/gpu_return_meta/runs_all60.csv), their [summary](results/gpu_return_meta/summary_all60.csv) and [environment](results/gpu_return_meta/environment.json) describe a subset of the 310 records.
+
+The `equal_commitment_w0_w2_*` files compare five policies on 20 cohorts under whole-window eligibility (W0) and round-start invitations with continuous readiness (W2). N denotes nominal targets. U (uniform scaling), K (constant cap), P (permuted caps) and C (availability calibration) match total target mass within each cohort. Each cross-scoring row evaluates a fixed selection `path` against a specified `target`. The earlier three-policy results remain available as replay inputs.
 
 ## Scheduling without training
 
@@ -25,7 +29,7 @@ python -m reproduce.generate_figures
 python -m reproduce.run_stability
 ```
 
-The first command plots Figures 2, 3 and S6 from existing data. The second reruns the 10,000-round stability experiment for seeds 0–4, writes the trajectories and summary, and redraws Figure 3. Each command updates its corresponding files in [results](results/) and `figures/`.
+The first command plots Figures 2, 3 and S1–S4 from existing data. The second reruns the 10,000-round stability experiment for seeds 0–4, writes the trajectories and summary, and redraws Figure 3. Plots go to `figures/`. Only the simulation command rewrites stability data in [results](results/).
 
 ## FLASH smartphone traces
 
@@ -54,6 +58,10 @@ The [training runners](training/) launch one process per experiment and seed. Ch
 | `python -m reproduce.training.run_baseline_reproduce` | Frozen, expanding-window and adaptive targets |
 | `python -m reproduce.training.run_batch1_rc1` | Calibrated CS-UCB-Q on CIFAR-10 and FLASH |
 | `python -m reproduce.training.run_batch1_rc5` | Held-out FLASH comparisons |
+
+Preview the eight matched training configurations with `python -m reproduce.training.run_r20_training --wave all --dry-run`. Remove `--dry-run` to run missing jobs. The runner uses CPU by default and accepts `--device cuda:0`. An empty log directory schedules 80 runs. Ten calibrated Weighted-MIFA runs were already available for the original batch.
+
+To rebuild the training summaries, paired comparisons, participation gaps and queue paths, run `python -m reproduce.analysis.r20` with all 310 source logs named in the [training records](results/r20_per_seed.csv). To regenerate the five-policy W0/W2 results, run `python -m reproduce.run_equal_mass_controls_w0_w2` with the FLASH trace and the 20 baseline Deficit-Queue logs. Both commands write to `reproduce/results/`.
 
 The following commands require the corresponding per-round CSV logs in `log/csv/`. The [per-seed table](results/evidence/table3_4_per_seed.csv) lists the source filenames. The trace analysis also reads the FLASH JSON at the default path. Raw traces, downloaded datasets and training logs are excluded from the repository.
 
